@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Saved Court Cases</title>
+</head>
+<body>
+    <h2>All Submitted Cases</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Case</th>
+            <th>Petitioner</th>
+            <th>Respondent</th>
+            <th>Status</th>
+            <th>Hearing Date</th>
+            <th>PDF</th>
+        </tr>
+        {% for case in cases %}
+        <tr>
+            <td>{{ case.id }}</td>
+            <td>{{ case.case_type }} {{ case.case_number }}/{{ case.case_year }}</td>
+            <td>{{ case.petitioner }}</td>
+            <td>{{ case.respondent }}</td>
+            <td>{{ case.status }}</td>
+            <td>{{ case.hearing_date }}</td>
+            <td><a href="{{ case.pdf_link }}" target="_blank">PDF</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">← Back to Form</a>
+</body>
+</html>

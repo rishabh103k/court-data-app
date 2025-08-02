@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Court Case Data Fetcher</title>
+</head>
+<body>
+    <h2>Enter Case Details</h2>
+    <form method="POST">
+        <label>Case Type:</label>
+        <select name="case_type">
+            <option value="CIVIL">Civil</option>
+            <option value="CRIMINAL">Criminal</option>
+        </select><br><br>
+
+        <label>Case Number:</label>
+        <input type="text" name="case_number" required><br><br>
+
+        <label>Case Year:</label>
+        <select name="case_year">
+            {% for year in range(2000, 2025) %}
+                <option value="{{ year }}">{{ year }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <input type="submit" value="Fetch Case Data">
+    </form>
+</body>
+</html>
